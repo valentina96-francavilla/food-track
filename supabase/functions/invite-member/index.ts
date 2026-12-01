@@ -116,7 +116,7 @@ Deno.serve(async (req: Request) => {
   } else {
     const { data: created, error: orgError } = await admin
       .from("organizations")
-      .insert({ name, kind, email, contact_name: kind === "supplier" ? (String(body.contact ?? "").trim() || null) : null })
+      .insert({ name, kind, email, city: kind === "customer" ? (String(body.city ?? "").trim() || null) : null, contact_name: kind === "supplier" ? (String(body.contact ?? "").trim() || null) : null })
       .select("id,name")
       .single();
     if (orgError || !created) {
